@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: retirement_plan
+    ports:
+      - "5477:5477"
+    environment:
+      - NODE_ENV=development
+      - PORT=5477
+    volumes:
+      - .:/usr/src/app            # Syncs your code for Hot Reload
+      - /usr/src/app/node_modules # Prevents local node_modules from overwriting container's
+    restart: always
